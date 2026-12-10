@@ -162,4 +162,8 @@ public class Internacao implements  Faturavel{
     public double getValorTotalFaturado() {
         return valorTotalFaturado;
     }
+
+    public List<ProcedimentoRealizado> getProcedimentos() {
+        return procedimentos;
+    }
 }
