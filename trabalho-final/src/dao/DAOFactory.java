@@ -75,4 +75,8 @@ public class DAOFactory implements AutoCloseable{
         return new AnimalDAO(conexao);
     }
     
+    public BaiaDAO criarBaiaDAO(){
+        validarConexao();
+        return new BaiaDAO(conexao);
+    }
 }

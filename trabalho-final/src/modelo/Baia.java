@@ -2,13 +2,13 @@ package modelo;
 
 public class Baia {
     private final Long codigo;
-    private final String identificacao;
-    private final TipoBaia tipo;
+    private String identificacao;
+    private TipoBaia tipo;
     private boolean ocupada;
     private SituacaoCadastro situacao;
 
-    public Baia(Long codigo, String identificacao, TipoBaia tipo) {
-        this.codigo = codigo;
+    public Baia(String identificacao, TipoBaia tipo) {
+        this.codigo = null;
         this.identificacao = identificacao;
         this.tipo = tipo;
         this.ocupada = false;
@@ -54,4 +54,9 @@ public class Baia {
     public SituacaoCadastro getSituacao() {
         return situacao;
     }    
+
+    public void atualizarCadastro(String identificacao, TipoBaia tipo){
+        this.identificacao = identificacao;
+        this.tipo = tipo;
+    }
 }
