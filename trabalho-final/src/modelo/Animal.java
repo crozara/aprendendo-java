@@ -9,8 +9,8 @@ public class Animal {
     private String contatoTutor;
     private SituacaoCadastro situacao;
 
-    public Animal(Long codigo, String nome, String nomeTutor, String cpfTutor, EspeciePorte especiePorte, String contatoTutor) {
-        this.codigo = codigo;
+    public Animal(String nome, String nomeTutor, String cpfTutor, EspeciePorte especiePorte, String contatoTutor) {
+        this.codigo = null;
         this.nome = nome;
         this.nomeTutor = nomeTutor;
         this.cpfTutor = cpfTutor;

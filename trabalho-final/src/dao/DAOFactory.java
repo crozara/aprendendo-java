@@ -12,7 +12,18 @@ public class DAOFactory implements AutoCloseable{
         conexao = ConexaoFactory.getConexao();
     }
 
+    private void validarConexao(){
+        try {
+            if(conexao == null || conexao.isClosed()){
+                throw new AcessoBancoException("Conexão com o banco não está aberta!");
+            }
+        } catch (SQLException e) {
+            throw new AcessoBancoException("Erro ao validar conexão!", e);
+        }
+    }
+
     public void iniciarTransacao(){
+        validarConexao();
         try {
             conexao.setAutoCommit(false);
         } catch (SQLException e) {
@@ -21,6 +32,7 @@ public class DAOFactory implements AutoCloseable{
     }
 
     public void finalizarTransacao(){
+        validarConexao();
         try {
             conexao.commit();
             conexao.setAutoCommit(true);
@@ -30,6 +42,7 @@ public class DAOFactory implements AutoCloseable{
     }
 
     public void abortarTransacao(){
+        validarConexao();
         try {
             conexao.rollback();
             conexao.setAutoCommit(true);
@@ -55,6 +68,11 @@ public class DAOFactory implements AutoCloseable{
         } catch (SQLException e) {
             throw new AcessoBancoException("Falha ao fechar conexão!", e);
         }
+    }
+
+    public AnimalDAO criarAnimalDAO(){
+        validarConexao();
+        return new AnimalDAO(conexao);
     }
     
 }
