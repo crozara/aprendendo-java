@@ -20,6 +20,20 @@ public class Internacao implements  Faturavel{
 
     private final List<ProcedimentoRealizado> procedimentos;
 
+    public Internacao(Animal animal, Baia baia, String veterinarioResponsavel) {
+        this.codigo = null;
+        this.animal = animal;
+        this.baia = baia;
+        this.veterinarioResponsavel = veterinarioResponsavel;
+        this.dataEntrada = LocalDate.now();
+        this.horaEntrada = LocalTime.now();
+        this.dataSaida = null;
+        this.horaSaida = null;
+        this.status = StatusInternacao.ATIVA;
+        this.valorTotalFaturado = 0.0;
+        this.procedimentos = new ArrayList<>();
+    }
+
     public Internacao(Long codigo, Animal animal, Baia baia, String veterinarioResponsavel, LocalDate dataEntrada, LocalTime horaEntrada, LocalDate dataSaida, LocalTime horaSaida, StatusInternacao status, double valorTotalFaturado) {
         this.codigo = codigo;
         this.animal = animal;
@@ -68,11 +82,23 @@ public class Internacao implements  Faturavel{
     }
 
     public String fecharContaHospitalar(StatusInternacao desfecho){
-        this.status = desfecho;
-        this.valorTotalFaturado = calcularCusto();
-        for (ProcedimentoRealizado p : procedimentos) {
-            valorTotalFaturado += p.calcularCusto();
+        if(this.status != StatusInternacao.ATIVA){
+            throw new IllegalStateException("Essa internação já foi encerrada!");
         }
+
+        if(desfecho == null || desfecho == StatusInternacao.ATIVA){
+            throw new IllegalArgumentException("Desfecho inválido para o encerramento!");
+        }
+
+        this.status = desfecho;
+        this.dataSaida = LocalDate.now();
+        this.horaSaida = LocalTime.now();
+
+        List<Faturavel> itensFaturavels = new ArrayList<>();
+        itensFaturavels.add(this);
+        itensFaturavels.addAll(this.procedimentos);
+
+        this.valorTotalFaturado = 0.0;
 
         String msg = "===FECHAMENTO DE CONTA HOSPITALAR===\n";
         msg += "Internação " + this.codigo + " | Status: " + this.status + "\n";
@@ -80,17 +106,17 @@ public class Internacao implements  Faturavel{
         msg += "Veterinário: " + this.veterinarioResponsavel + "\n";
         msg += "Entrada: " + this.dataEntrada  + " " + this.horaEntrada + "\n";
         msg += "Saída: " + this.dataSaida + " " + this.horaSaida + "\n";
-        msg += "-------------------------------------------------\n " + gerarLinhaFatura() + "\n";
+        msg += "-------------------------------------------------\n ";
+
+        for(Faturavel item: itensFaturavels){
+            this.valorTotalFaturado += item.calcularCusto();
+            msg += "-> " + item.gerarLinhaFatura() + "\n";
+        }
 
         if(procedimentos.isEmpty()){
             msg += "Nenhum procedimento realizado!" + "\n";
-        } else {
-            msg += "Procedimentos realizados: " + "\n";
-            for (ProcedimentoRealizado procedimentoRealizado : procedimentos) {
-                msg += "-> " + procedimentoRealizado.gerarLinhaFatura() + "\n";
-            }
-        }
-
+        } 
+        
         msg += "-------------------------------------------------\n";
         msg += "Valor total faturado: R$" + this.valorTotalFaturado;
 

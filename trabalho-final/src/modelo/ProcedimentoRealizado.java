@@ -10,6 +10,15 @@ public class ProcedimentoRealizado implements Faturavel {
     private String descricao;
     private LocalDateTime dataHora;
 
+    public ProcedimentoRealizado(double valorBase, double fatorAnimal, TipoProcedimento tipo, String descricao, LocalDateTime dataHora) {
+        this.codigo = null;
+        this.valorBase = valorBase;
+        this.fatorAnimal = fatorAnimal;
+        this.tipo = tipo;
+        this.descricao = descricao;
+        this.dataHora = dataHora;
+    }
+
     public ProcedimentoRealizado(Long codigo, double valorBase, double fatorAnimal, TipoProcedimento tipo, String descricao, LocalDateTime dataHora) {
         this.codigo = codigo;
         this.valorBase = valorBase;

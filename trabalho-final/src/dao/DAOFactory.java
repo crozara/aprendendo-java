@@ -79,4 +79,9 @@ public class DAOFactory implements AutoCloseable{
         validarConexao();
         return new BaiaDAO(conexao);
     }
+
+    public InternacaoDAO criarInternacaoDAO(){
+        validarConexao();
+        return new InternacaoDAO(conexao);
+    }
 }
