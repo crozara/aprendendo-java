@@ -247,7 +247,7 @@ public class InternacaoDAO {
 
     public List<Internacao> listarAtivas() {
         List<Internacao> internacoes = new ArrayList<Internacao>();
-        String sql = "SELECT codigo, cod_animal, cod_baia, veterinario_responsavel, data_entrada, hora_entrada, data_saida, hora_saida, status, valor_total_faturado FROM internacao WHERE status = 'ATIVA'";
+        String sql = "SELECT codigo, cod_animal, cod_baia, veterinario_responsavel, data_entrada, hora_entrada, data_saida, hora_saida, status, valor_total_faturado FROM internacao WHERE status = 'ATIVA' AND data_saida IS NULL";
 
         try (PreparedStatement pstmt = conexao.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {

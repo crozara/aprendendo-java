@@ -442,6 +442,7 @@ public class App {
                             internacaoDAO.encerrarInternacao(intEncerrar);
                             baiaDAO.atualizarOcupacao(intEncerrar.getBaia().getCodigo(), false);
                             daoFactory.finalizarTransacao();
+                            intEncerrar.getBaia().liberar();
                             System.out.println("\n" + demonstrativo);
                         } catch (Exception e) {
                             daoFactory.abortarTransacao();
@@ -572,6 +573,7 @@ public class App {
                         Long codInternacao = internacaoDAO.abrirInternacao(novaInternacao);
                         baiaDAO.atualizarOcupacao(baiaEscolhida.getCodigo(), true);
                         daoFactory.finalizarTransacao();
+                        baiaEscolhida.ocupar();
                         System.out.println("Internação aberta com sucesso! Código: " + codInternacao);
                         opcao = 4;
                     } catch (Exception e) {
@@ -757,8 +759,15 @@ public class App {
         System.out.println("Internação [" + i.getCodigo() + "] | Status: " + i.getStatus());
         System.out.println("Animal: " + i.getAnimal().getNome() + " (Tutor: " + i.getAnimal().getNomeTutor() + ")");
         System.out.println("Baia: " + i.getBaia().getIdentificacao() + " (" + i.getBaia().getTipo() + ") | Vet: " + i.getVeterinarioResponsavel());
-        System.out.println("Entrada: " + i.getDataEntrada() + " " + i.getHoraEntrada() + " | Saída: " + i.getDataSaida() + " " + i.getHoraSaida());
-        System.out.println("Valor total faturado: R$ " + i.getValorTotalFaturado());
+        System.out.println("Entrada: " + i.getDataEntrada() + " " + i.getHoraEntrada());
+
+        if (i.getDataSaida() != null) {
+            System.out.println("Saída: " + i.getDataSaida() + " " + i.getHoraSaida());
+        } else {
+            System.out.println("Saída: Em andamento");
+        }
+        
+        System.out.println(String.format("Valor total faturado: R$ %.2f", i.getValorTotalFaturado()));
 
         if (i.getProcedimentos().isEmpty()) {
             System.out.println("Procedimentos: nenhum registrado.");

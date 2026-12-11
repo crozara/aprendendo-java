@@ -69,7 +69,7 @@ VALUES ('UTI-02', 'UTI');
 -- Inserindo 02 internações:
 
 INSERT INTO internacao(veterinario_responsavel, cod_animal, cod_baia, data_entrada, hora_entrada, status, valor_total_faturado)
-VALUES ('Amanda', 1, 1, '2026-12-01', '13:00:00', 'ATIVA', 1000.00);
+VALUES ('Amanda', 1, 1, '2026-12-01', '13:00:00', 'ATIVA', 00.00);
 
 INSERT INTO internacao(veterinario_responsavel, cod_animal, cod_baia, data_entrada, hora_entrada, data_saida, hora_saida, status, valor_total_faturado)
 VALUES ('Kauê', 2, 2, '2026-12-05', '15:00:00', '2026-12-06', '15:00:00', 'ALTA_MEDICA', 250.00);

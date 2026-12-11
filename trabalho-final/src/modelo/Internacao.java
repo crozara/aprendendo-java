@@ -77,7 +77,7 @@ public class Internacao implements  Faturavel{
 
     @Override
     public String gerarLinhaFatura() {
-        String msg = "Diárias: (" + calcularDiasInternado() + " dia(s) - " + baia.getTipo() + " / " + baia.getIdentificacao() + ") | Valor: R$ " + calcularCusto();
+        String msg = String.format("Diárias: (%d dia(s) - %s / %s) | Valor: R$ %.2f", calcularDiasInternado(), baia.getTipo(), baia.getIdentificacao(), calcularCusto());
         return msg;
     }
 
@@ -118,7 +118,7 @@ public class Internacao implements  Faturavel{
         } 
         
         msg += "-------------------------------------------------\n";
-        msg += "Valor total faturado: R$" + this.valorTotalFaturado;
+        msg += String.format("Valor total faturado: R$ %.2f", this.valorTotalFaturado);
 
         return msg;
     }

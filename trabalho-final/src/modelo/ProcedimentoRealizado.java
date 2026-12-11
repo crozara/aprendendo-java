@@ -59,7 +59,7 @@ public class ProcedimentoRealizado implements Faturavel {
 
     @Override
     public String gerarLinhaFatura() {
-        String msg = "[" + dataHora + "] " + tipo + " - " + descricao + " | Valor: R$ " + calcularCusto();
+        String msg = String.format("[%s] %s - %s | Valor: R$ %.2f", dataHora, tipo, descricao, calcularCusto());
         return msg;
     }
 }
